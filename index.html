@@ -390,6 +390,26 @@
       padding: 8px 16px; font-size: 13px; line-height: 1.7; color: var(--ink);
     }
 
+    /* Lesson diagram */
+    .dg { margin-top: 10px; }
+    .dg-root { width: fit-content; max-width: 100%; margin: 0 auto; padding: 10px 22px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-family: var(--font-display); font-size: 21px; font-weight: 700; text-align: center; }
+    .dg-branches { list-style: none; margin: 0; padding: 0; padding-inline-start: 22px; }
+    .dg-branch { --c: var(--accent); position: relative; padding-top: 16px; }
+    .dg-branch.c1 { --c: var(--warm); }
+    .dg-branch.c2 { --c: var(--ok); }
+    .dg-branch.c3 { --c: var(--ink-soft); }
+    .dg-branch::before { content: ""; position: absolute; inset-inline-start: -14px; top: 0; bottom: 0; border-inline-start: 2px solid var(--line); }
+    .dg-branch:last-child::before { bottom: auto; height: 39px; }
+    .dg-branch::after { content: ""; position: absolute; inset-inline-start: -14px; top: 38px; width: 14px; border-top: 2px solid var(--line); }
+    .dg-head { border: 2px solid var(--c); background: var(--field); border-radius: 12px; padding: 7px 14px; font-weight: 700; }
+    .dg-points { list-style: none; margin: 8px 0 0; padding: 0; padding-inline-start: 18px; display: grid; gap: 6px; }
+    .dg-points li { border-inline-start: 4px solid var(--c); background: var(--field); border-radius: 8px; padding: 5px 12px; font-size: 14.5px; }
+    @media print {
+      #p-map > .row, #mapHint { display: none !important; }
+      .dg-root { border: 2px solid #000; background: #fff; color: #000; }
+      .dg-branch { break-inside: avoid; }
+    }
+
     /* Print Styles */
     @media print {
       .bg, .topbar, .stats, #helpBtn, #helpPanel, .tabs, .info, footer, .btn, .icon-btn, .toast, #p-summary > div:first-child, #p-summary > details, #p-summary > .row, #sumHint, .out-toolbar {
@@ -466,6 +486,175 @@
     .menu span { font-size: 13px; color: var(--ink-soft); }
     .toolhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; background: var(--glass); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; font-size: 13px; font-weight: 600; }
     @media print { .mini, #toolsBox, .toolhead, .progress { display: none !important; } }
+    /* ---------- Notebook design: ruled paper, blue ink, highlighter, green board ---------- */
+    @media screen {
+      :root {
+        --paper: #F0F8F4; --rule: rgba(11, 122, 102, .09); --rule-strong: rgba(11, 122, 102, .2); --margin: #F0764B;
+        --ink: #12332E; --ink-soft: #47665F; --glass: #FFFFFF; --field: #F5FBF8; --line: #C9E2D9;
+        --accent: #0B7A66; --accent-soft: rgba(11, 122, 102, .1); --on-accent: #FFFFFF;
+        --warm: #A94F12; --warm-soft: rgba(240, 118, 75, .14); --ok: #157A3E; --ok-soft: rgba(21, 122, 62, .12);
+        --warn-bg: #FFF1E6; --mark: #FFD257; --mark-ink: #3A2A00; --board: #14594A; --chalk: #F4F9F5;
+        --shadow: 0 1px 2px rgba(18, 51, 46, .06), 0 10px 28px -14px rgba(18, 51, 46, .28);
+      }
+    }
+    @media screen and (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --paper: #0C1917; --rule: rgba(110, 214, 190, .07); --rule-strong: rgba(110, 214, 190, .15); --margin: #F58F6A;
+        --ink: #E9F7F2; --ink-soft: #A7C6BD; --glass: #132522; --field: #0F1F1D; --line: #2A4A43;
+        --accent: #5FD6BC; --accent-soft: rgba(95, 214, 188, .14); --on-accent: #06211C;
+        --warm: #FFB184; --warm-soft: rgba(255, 177, 132, .14); --ok: #7DDB98; --ok-soft: rgba(125, 219, 152, .14);
+        --warn-bg: #35241A; --mark: #F5C84C; --mark-ink: #3A2A00; --board: #123F35;
+        --shadow: 0 12px 30px -16px rgba(0, 0, 0, .7);
+      }
+    }
+    @media screen {
+      :root[data-theme="dark"] {
+        --paper: #0C1917; --rule: rgba(110, 214, 190, .07); --rule-strong: rgba(110, 214, 190, .15); --margin: #F58F6A;
+        --ink: #E9F7F2; --ink-soft: #A7C6BD; --glass: #132522; --field: #0F1F1D; --line: #2A4A43;
+        --accent: #5FD6BC; --accent-soft: rgba(95, 214, 188, .14); --on-accent: #06211C;
+        --warm: #FFB184; --warm-soft: rgba(255, 177, 132, .14); --ok: #7DDB98; --ok-soft: rgba(125, 219, 152, .14);
+        --warn-bg: #35241A; --mark: #F5C84C; --mark-ink: #3A2A00; --board: #123F35;
+        --shadow: 0 12px 30px -16px rgba(0, 0, 0, .7);
+      }
+
+      /* Reem Kufi crowds Arabic words at heading sizes: headings use the body family */
+      :root { --font-display: var(--font-body); }
+      .sheet h2, .card h2, .tagline { font-weight: 700; }
+      body { background: var(--paper); padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+      /* Seyes ruling, like a school notebook */
+      .bg {
+        background-color: var(--paper);
+        background-image:
+          repeating-linear-gradient(180deg, var(--rule-strong) 0 1px, transparent 1px 32px),
+          repeating-linear-gradient(180deg, var(--rule) 0 1px, transparent 1px 8px),
+          repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 32px);
+      }
+      .bg::before, .bg .sun, .bg .skyline { display: none; }
+      .bg::after { content: ""; position: absolute; top: 0; bottom: 0; right: max(7px, calc(50% - 350px)); width: 2px; left: auto; background: var(--margin); opacity: .55; background-image: none !important; -webkit-mask-image: none; mask-image: none; }
+
+      .page { max-width: 640px; gap: 16px; }
+      .glass { backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 18px; }
+      .step, [data-view="menu"], .progress { max-width: none; }
+
+      .mini { padding-block: 2px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+      .mini strong { font-size: 30px; line-height: 1.3; }
+      #toolsBtn { border-radius: 999px; }
+
+      /* the board: the one big gesture, on the first page */
+      .hero {
+        background: var(--board); color: var(--chalk); border: 9px solid #A06B3B; border-bottom-width: 14px; border-radius: 14px;
+        padding: 20px 18px 24px; gap: 4px; box-shadow: var(--shadow), inset 0 0 40px rgba(0, 0, 0, .28);
+      }
+      .hero .greet { color: var(--mark); letter-spacing: 0; }
+      .hero h1 { font-size: clamp(48px, 13vw, 76px); }
+      .hero .quote { color: rgba(244, 247, 238, .78); }
+
+      .sheet h2, .card h2 { line-height: 1.5; }
+      .sheet h2 { font-size: clamp(23px, 5.6vw, 29px); }
+
+      .progress { background: none; border: 0; padding: 0; color: var(--ink-soft); }
+      .bar { background: var(--line); height: 6px; }
+      .bar i { background: var(--accent); }
+
+      select, input[type="text"], textarea { border-width: 1.5px; padding: 12px 14px; }
+      .btn { border-radius: 12px; box-shadow: 0 3px 0 rgba(10, 18, 60, .35); }
+      .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(10, 18, 60, .35); }
+      .btn.ghost, .btn.small { box-shadow: none; }
+
+      /* selected things are highlighted, as with a marker */
+      .chip input:checked + span, .pill-btn.selected, .tab[aria-selected="true"] { background: var(--mark); color: var(--mark-ink); border-color: var(--mark); }
+      .pill-btn { font-size: 13px; padding: 6px 12px; }
+      .tabs { display: none; }
+
+      .menu { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .menu button { align-content: start; gap: 4px; padding: 16px 14px; background: var(--glass); border: 1.5px solid var(--line); transition: border-color .15s, transform .15s; }
+      .menu button:hover { transform: translateY(-2px); background: var(--glass); }
+      .menu button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .menu .ico { font-style: normal; font-size: 24px; line-height: 1; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px; background: var(--accent-soft); margin-bottom: 4px; }
+      .menu button:first-child { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .menu button:first-child span { color: inherit; opacity: .85; }
+      .menu button:first-child .ico { background: var(--mark); opacity: 1; }
+      .menu b { font-size: 17px; }
+      [data-view="menu"] > .row .btn { flex: 1 1 160px; font-size: 14px; }
+
+      .out { background: var(--glass); line-height: 2; }
+      .out h3 { color: var(--accent); border-bottom: 2px solid var(--mark); width: fit-content; max-width: 100%; }
+      .card p { line-height: 1.9; }
+
+      footer { font-size: 13px; color: var(--ink-soft); }
+      footer span, footer .copyright { background: none; border: 0; color: var(--ink-soft); padding: 4px 8px; font-size: 13px; }
+      #helpBtn { box-shadow: var(--shadow); font-size: 14px; padding: 10px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .menu button, .btn { transition: none !important; } .menu button:hover { transform: none !important; } }
+
+    @media screen {
+      .starter { display: grid; gap: 10px; }
+      .starter-btn { font: inherit; text-align: start; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; cursor: pointer; color: var(--ink); border: 1.5px solid color-mix(in srgb, var(--mark) 75%, var(--glass)); background: color-mix(in srgb, var(--mark) 20%, var(--glass)); box-shadow: var(--shadow); }
+      .starter-btn i { font-style: normal; font-size: 24px; }
+      .starter-btn span { display: grid; }
+      .starter-btn small { font-size: 13px; color: var(--ink-soft); }
+
+      .avg-rows { display: grid; border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; }
+      .avg-row { min-width: 0; }
+      .avg-row + .avg-row { border-top: 1px solid var(--line); }
+      .avg-row.open { background: var(--field); box-shadow: inset 0 0 0 2px var(--accent); }
+      .a-line { width: 100%; font: inherit; color: var(--ink); background: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 13px 12px; text-align: start; }
+      .a-title { flex: 1; min-width: 0; font-weight: 600; }
+      .a-badge { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+      .avg-row.guess .a-badge { background: var(--mark); color: var(--mark-ink); border-radius: 99px; padding: 0 8px; }
+      .a-sub { min-width: 48px; text-align: center; font-weight: 700; color: var(--accent); }
+      .a-sub:empty::before { content: "—"; color: var(--ink-soft); }
+      .a-chev { color: var(--ink-soft); }
+      .avg-row.open .a-chev { rotate: 180deg; }
+      .a-body { display: grid; gap: 12px; padding: 0 12px 12px; }
+      .a-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+      .a-field { justify-items: center; font-size: 12.5px; gap: 2px; }
+      .avg-row input[type="text"] { padding: 10px 6px; font-size: 16px; }
+      .a-field input, .avg-row .a-coef { text-align: center; }
+      .a-more { display: flex; align-items: end; gap: 8px; }
+      .a-namel { flex: 1; font-size: 12.5px; }
+      .a-coefl { width: 62px; font-size: 12.5px; }
+      .a-del { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); cursor: pointer; }
+      .avg-row.bad { background: var(--warm-soft); }
+      .avg-row.guess .a-coef { border-color: #C98A00; }
+      .fields.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #avgTrackWrap.wide { grid-column: auto; }
+      .avg-result { position: sticky; top: 8px; z-index: 5; background: var(--board); color: #F4F9F5; border-radius: 16px; padding: 10px 16px; text-align: center; box-shadow: var(--shadow); }
+      .avg-result strong { display: block; font-size: 34px; line-height: 1.5; color: var(--mark); direction: ltr; }
+      .avg-result p { margin: 0; font-size: 14px; }
+      .avg-tip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border: 1.5px dashed var(--accent); border-radius: 14px; padding: 12px; }
+      .avg-tip p { margin: 0; flex: 1 1 220px; font-size: 14px; font-weight: 600; }
+
+      /* each activity keeps its own colour, so it is found at a glance */
+      .menu button { --tone: #0B7A66; }
+      .menu button[data-go="summary"] { --tone: #0B7A66; }
+      .menu button[data-go="map"] { --tone: #6C63D9; }
+      .menu button[data-go="ex"] { --tone: #E8892B; }
+      .menu button[data-go="photo"] { --tone: #D9507F; }
+      .menu button[data-go="quiz"] { --tone: #2F86D6; }
+      .menu button, .menu button:first-child { background: color-mix(in srgb, var(--tone) 9%, var(--glass)); border: 1.5px solid color-mix(in srgb, var(--tone) 35%, var(--glass)); border-bottom: 5px solid var(--tone); color: var(--ink); }
+      .menu button:hover { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 16%, var(--glass)); }
+      .menu button:first-child span { color: var(--ink-soft); opacity: 1; }
+      .menu .ico, .menu button:first-child .ico { background: color-mix(in srgb, var(--tone) 22%, var(--glass)); }
+      .menu button:active { transform: translateY(2px); }
+
+      .goal { border: 1.5px solid color-mix(in srgb, var(--mark) 70%, var(--glass)); background: color-mix(in srgb, var(--mark) 14%, var(--glass)); border-radius: 16px; padding: 14px; display: grid; gap: 8px; }
+      .goal-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .goal-top strong { font-size: 17px; }
+      .goal-streak { font-size: 14px; font-weight: 700; }
+      .goal-msg { margin: 0; font-size: 14px; }
+      .goal-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .goal-steps li { display: grid; justify-items: center; gap: 4px; text-align: center; font-size: 12.5px; font-weight: 600; padding-top: 8px; border-top: 5px solid var(--line); border-radius: 3px; }
+      .goal-steps i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--glass); border: 1.5px solid var(--line); }
+      .goal-steps li.done { border-top-color: var(--ok); }
+      .goal-steps li.done i { background: var(--ok); border-color: var(--ok); color: var(--glass); }
+      .goal.full { border-color: var(--ok); background: var(--ok-soft); }
+
+      .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 70; overflow: hidden; }
+      .confetti i { position: absolute; top: -16px; width: 9px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
+    }
+    @keyframes fall { to { transform: translateY(105vh) rotate(620deg); } }
+    @media print { .goal, .confetti { display: none !important; } }
   </style>
 </head>
 <body>
@@ -527,6 +716,7 @@
       <button type="button" class="stat-btn" id="examBtn">🎯 <span id="examText">حدد تاريخ الامتحان</span></button>
       <input type="date" id="examDate" hidden aria-label="تاريخ الامتحان">
     </div>
+    <button type="button" class="stat-btn" data-go="avg">🧮 حساب المعدل</button>
     <button type="button" class="stat-btn" id="shareBtn">📤 شارك الموقع مع صحابك</button>
   </section>
   </div>
@@ -550,6 +740,45 @@
     <p class="tagline">النجاح ساهل، خاصك غير تبدا</p>
     <p class="quote" id="quote">كل صفحة كتراجعها اليوم هي خطوة نحو النجاح ديالك.</p>
   </header>
+
+  <div class="starter" id="starter" hidden>
+    <button type="button" class="starter-btn" id="resumeBtn" data-go="menu" hidden><i aria-hidden="true">▶️</i><span><b>كمل من فين وقفتي</b><small id="resumeText"></small></span></button>
+    <button type="button" class="starter-btn" data-go="avg"><i aria-hidden="true">🧮</i><span><b>حسب المعدل ديال الدورة</b><small>وعرف أشمن مادة تراجع الأولى</small></span></button>
+  </div>
+
+  <section class="glass sheet view" data-view="avg" aria-labelledby="h-avg" hidden>
+    <h2 id="h-avg" tabindex="-1">حساب معدل الدورة</h2>
+    <div class="fields">
+      <label for="avgLevel">المستوى الدراسي<select id="avgLevel"></select></label>
+      <label for="avgTrack" id="avgTrackWrap">الشعبة<select id="avgTrack"></select></label>
+    </div>
+    <div class="avg-result" role="status">
+      <span>المعدل ديالك</span>
+      <strong id="avgValue">—</strong>
+      <p id="avgMsg"></p>
+    </div>
+    <p class="hint">ضغط على المادة ودخل النقط ديالها.</p>
+    <div class="avg-rows" id="avgRows"></div>
+    <div class="avg-tip" id="avgTip" hidden>
+      <p id="avgTipText"></p>
+      <button type="button" class="btn small" id="avgStudy">راجعها دابا</button>
+    </div>
+    <p class="hint" id="avgNote"></p>
+    <details>
+      <summary>⚙️ خيارات أخرى</summary>
+      <div class="more-body">
+        <label for="avgAct">نسبة الأنشطة المندمجة من نقطة المادة (%)
+          <input type="text" id="avgAct" inputmode="numeric" dir="ltr" value="25">
+        </label>
+        <div class="row">
+          <button type="button" class="btn ghost small" id="avgAdd">+ زيد مادة</button>
+          <button type="button" class="btn ghost small" id="avgClear">مسح النقط</button>
+        </div>
+        <p class="hint">هاد الحساب تقريبي، والنقطة الرسمية هي ديال المدرسة.</p>
+      </div>
+    </details>
+    <div class="row"><button type="button" class="btn ghost" id="avgBack">رجوع</button></div>
+  </section>
 
   <div class="progress view" id="progress" hidden>
     <span id="progressText"></span>
@@ -687,11 +916,21 @@
   <section class="glass sheet view" data-view="menu" aria-labelledby="h-menu" hidden>
     <h2 id="h-menu" tabindex="-1">شنو بغيتي دير دابا؟</h2>
     <p class="hint recap"></p>
+    <div class="goal" id="goal">
+      <div class="goal-top"><strong>هدف اليوم</strong><span class="goal-streak" id="goalStreak"></span></div>
+      <p class="goal-msg" id="goalMsg" role="status"></p>
+      <ol class="goal-steps">
+        <li data-step="learn"><i aria-hidden="true">1</i><span>فهم الدرس</span></li>
+        <li data-step="practice"><i aria-hidden="true">2</i><span>دير تمرين</span></li>
+        <li data-step="test"><i aria-hidden="true">3</i><span>جرب راسك</span></li>
+      </ol>
+    </div>
     <div class="menu">
-      <button type="button" data-go="summary"><b>📖 ملخص الدرس</b><span>قصير، مفصل ولا خريطة ذهنية</span></button>
-      <button type="button" data-go="ex"><b>✏️ تمارين وتصحيح</b><span>تمارين على قد المستوى ديالك</span></button>
-      <button type="button" data-go="photo"><b>📷 صور التمرين</b><span>صورو وخود الحل ولا تلميح</span></button>
-      <button type="button" data-go="quiz"><b>📝 جرب راسك</b><span>كويز ولا امتحان</span></button>
+      <button type="button" data-go="summary"><i class="ico" aria-hidden="true">📖</i><b>ملخص الدرس</b><span>قصير، مفصل ولا للامتحان</span></button>
+      <button type="button" data-go="map"><i class="ico" aria-hidden="true">🗺️</i><b>خطاطة الدرس</b><span>الدرس كامل فرسم واحد منظم</span></button>
+      <button type="button" data-go="ex"><i class="ico" aria-hidden="true">✏️</i><b>تمارين وتصحيح</b><span>تمارين على قد المستوى ديالك</span></button>
+      <button type="button" data-go="photo"><i class="ico" aria-hidden="true">📷</i><b>صور التمرين</b><span>صورو وخود الحل ولا تلميح</span></button>
+      <button type="button" data-go="quiz"><i class="ico" aria-hidden="true">📝</i><b>جرب راسك</b><span>كويز ولا امتحان</span></button>
     </div>
     <div class="row">
       <button type="button" class="btn ghost" data-go="subject">بدل المادة ولا الدرس</button>
@@ -710,6 +949,7 @@
       <button class="tab" role="tab" id="tab-summary" aria-controls="p-summary" aria-selected="true">ملخص الدرس</button>
       <button class="tab" role="tab" id="tab-ex" aria-controls="p-ex" aria-selected="false">تمارين وتصحيح</button>
       <button class="tab" role="tab" id="tab-photo" aria-controls="p-photo" aria-selected="false">صور التمرين</button>
+      <button class="tab" role="tab" id="tab-map" aria-controls="p-map" aria-selected="false">خطاطة الدرس</button>
     </div>
 
     <!-- Tab 1: Summary -->
@@ -720,7 +960,6 @@
           <label class="chip"><input type="radio" name="sumStyle" value="short" checked><span>ملخص قصير</span></label>
           <label class="chip"><input type="radio" name="sumStyle" value="full"><span>شرح مفصل بالأمثلة</span></label>
           <label class="chip"><input type="radio" name="sumStyle" value="exam"><span>اللي كيجي فالامتحان</span></label>
-          <label class="chip"><input type="radio" name="sumStyle" value="mindmap"><span>خريطة ذهنية</span></label>
           <label class="chip"><input type="radio" name="sumStyle" value="qa"><span>أسئلة وأجوبة سريعة</span></label>
         </div>
       </div>
@@ -744,6 +983,16 @@
       </div>
       <p class="hint" id="sumHint">ضغط على الزر باش تاخد الملخص.</p>
       <div class="out-wrap" id="sumWrap"></div>
+    </section>
+
+    <!-- Lesson diagram -->
+    <section class="panel" id="p-map" aria-label="خطاطة الدرس" hidden>
+      <div class="row">
+        <button class="btn" id="mapDrawGo" type="button">صاوب ليا الخطاطة</button>
+        <button class="btn ghost" id="mapDrawStop" type="button" hidden>وقف</button>
+      </div>
+      <p class="hint" id="mapHint">ضغط على الزر باش تشوف الدرس على شكل خطاطة.</p>
+      <div class="out-wrap" id="mapWrap"></div>
     </section>
 
     <!-- Tab 2: Exercises -->
@@ -901,7 +1150,7 @@
   };
 
   // one controller per feature, so requests don't cancel each other
-  const controllers = { summary: null, ex: null, photo: null, quiz: null };
+  const controllers = { summary: null, ex: null, photo: null, quiz: null, map: null };
   function newController(key) {
     if (controllers[key]) controllers[key].abort();
     return (controllers[key] = new AbortController());
@@ -1160,6 +1409,187 @@
   $("track").addEventListener("change", renderSubjects);
   renderSubjects();
 
+  /* ---------- Semester average ---------- */
+  let avgRows = [], avgWeak = "", avgOpen = -1;
+  /* Coefficients per level and track: [subject, coefficient]. 0 = no source found, filled as 1 and flagged.
+     Primary and middle school: every subject counts once in continuous assessment.
+     Sources (read 2026-12-27): wadifaclub.ma, tawjih.info, tawjihna.com, bac-tube.blogspot.com.
+     Not an official ministry table: check with the school. */
+  const CONDUCT = "المواظبة والسلوك", PE = "التربية البدنية", TR = "الترجمة";
+  const expBac = (pc, svt, pe, tr) => [[S.ma, 7], [S.pc, pc], [S.svt, svt], [S.ar, 2], [S.fr, 4], [S.en, 2], [S.ph, 2], [S.is, 2], [TR, tr], [PE, pe], [CONDUCT, 1]];
+  const economy = [[S.ec, 6], [S.ac, 4], [S.mg, 3], [S.ma, 4], [S.hg, 3], [S.fr, 3], [S.ar, 2], [S.en, 2], [S.ph, 2], [S.is, 2], [S.lw, 1], [S.it, 1], [PE, 1], [CONDUCT, 1]];
+  const unknown = (names) => names.map((n) => [n, n === CONDUCT ? 1 : 0]);
+  const COEFS = {
+    "الجذع المشترك": {
+      "علمي": [[S.ma, 4], [S.pc, 4], [S.svt, 4], [S.fr, 3], [S.en, 3], [S.ar, 2], [S.hg, 2], [S.ph, 2], [S.is, 2], [S.it, 2], [PE, 2], [CONDUCT, 1]],
+      "آداب وعلوم إنسانية": [[S.ar, 4], [S.fr, 4], [S.hg, 4], ...unknown([S.en, S.ph, S.ma, S.is, PE, CONDUCT])],
+      "تكنولوجي": [[S.ma, 4], [S.pc, 4], [S.ei, 4], [S.it, 3], ...unknown([S.ar, S.fr, S.en, S.ph, S.is, PE, CONDUCT])]
+    },
+    "الأولى باكالوريا": {
+      "علوم رياضية": [[S.ma, 9], [S.pc, 7], [S.svt, 3], [S.fr, 4], [S.ar, 2], [S.en, 2], [S.ph, 2], [S.is, 2], [S.hg, 2], [TR, 2], [PE, 1], [CONDUCT, 1]],
+      "علوم فيزيائية": [...expBac(7, 7, 1, 2), [S.hg, 2]],
+      "علوم الحياة والأرض": [...expBac(7, 7, 1, 2), [S.hg, 2]],
+      "علوم اقتصادية وتدبير": economy
+    },
+    "الثانية باكالوريا": {
+      "علوم رياضية": [[S.ma, 9], [S.pc, 7], [S.svt, 3], [S.ph, 2], [S.en, 2], [TR, 4], [PE, 4], [CONDUCT, 1], ...unknown([S.ar, S.fr, S.is])],
+      "علوم فيزيائية": expBac(7, 5, 4, 4),
+      "علوم الحياة والأرض": expBac(5, 7, 4, 4)
+    }
+  };
+  function coefList() {
+    const level = levelText(), cfg = TRACKS_BY_LEVEL[level];
+    const names = cfg ? cfg.map[$("track").value] || [] : SUBJECTS_BY_LEVEL[level] || COLLEGE;
+    if (level.includes("ابتدائي")) return names.map((n) => [n, 1]);
+    if (level.includes("إعدادي")) return names.map((n) => [n, 1]);
+    const known = (COEFS[level] || {})[cfg ? $("track").value : ""];
+    return known || unknown(names);
+  }
+  const fmt = (n) => (Math.round(n * 100) / 100).toFixed(2);
+  const levelText = () => $("level").options[$("level").selectedIndex].text;
+  const avgMax = () => (levelText().includes("ابتدائي") ? 10 : 20);
+  const avgKey = () => levelText() + "|" + (TRACKS_BY_LEVEL[levelText()] ? $("track").value : "");
+  function avgStore() {
+    try { return JSON.parse(store.get("najah-avg3") || "{}") || {}; } catch (e) { return {}; }
+  }
+  // "14 16,5" -> their mean; null when empty, NaN when a mark is not between 0 and the maximum
+  function markOf(text) {
+    const parts = String(text).trim().replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).split(/[\s;\/+]+/).filter(Boolean);
+    if (!parts.length) return null;
+    const nums = parts.map((x) => Number(x.replace(/[,٫]/, ".")));
+    return nums.every((n) => n >= 0 && n <= avgMax()) ? nums.reduce((a, b) => a + b, 0) / nums.length : NaN;
+  }
+  // the activities' share of a subject mark, 0 to 1
+  function actShare() {
+    const n = Number($("avgAct").value.replace(",", "."));
+    return $("avgAct").value.trim() && n >= 0 && n <= 100 ? n / 100 : .25;
+  }
+  function openAvg() {
+    avgOpen = -1;
+    $("avgAct").value = store.get("najah-act") || "25";
+    $("avgLevel").innerHTML = $("level").innerHTML;
+    $("avgLevel").selectedIndex = $("level").selectedIndex;
+    const tracked = !!TRACKS_BY_LEVEL[levelText()];
+    $("avgTrackWrap").hidden = !tracked;
+    $("avgTrackWrap").parentElement.classList.toggle("two", tracked);
+    $("avgTrack").innerHTML = tracked ? $("track").innerHTML : "";
+    if (tracked) $("avgTrack").value = $("track").value;
+    avgRows = avgStore()[avgKey()] || coefList().map(([name, c]) => ({ name, e1: "", e2: "", e3: "", act: "", coef: String(c || 1), guess: !c }));
+    drawAvg();
+  }
+  function drawAvg() {
+    const box = $("avgRows");
+    box.innerHTML = "";
+    avgRows.forEach((r, i) => {
+      const row = document.createElement("div");
+      row.className = "avg-row" + (r.guess ? " guess" : "");
+      const field = (cls, label) => `<label class="a-field">${label}<input type="text" class="${cls}" inputmode="decimal" dir="ltr" placeholder="/${avgMax()}"></label>`;
+      row.innerHTML = `<button type="button" class="a-line" aria-expanded="false">
+          <span class="a-title"></span><span class="a-badge"></span><span class="a-sub"></span><span class="a-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="a-body" hidden>
+          <div class="a-grid">${field("a-e1", "الفرض 1")}${field("a-e2", "الفرض 2")}${field("a-e3", "الفرض 3")}${field("a-act", "الأنشطة")}</div>
+          <div class="a-more">
+            <label class="a-namel">المادة<input type="text" class="a-name"></label>
+            <label class="a-coefl">المعامل<input type="text" class="a-coef" inputmode="decimal" dir="ltr"></label>
+            <button type="button" class="a-del" aria-label="حيد المادة">🗑️</button>
+          </div>
+          <button type="button" class="btn small a-next">${i < avgRows.length - 1 ? "المادة الموالية" : "ساليت"}</button>
+        </div>`;
+      row.querySelector(".a-line").addEventListener("click", () => openRow(avgOpen === i ? -1 : i));
+      row.querySelector(".a-next").addEventListener("click", () => openRow(i < avgRows.length - 1 ? i + 1 : -1, true));
+      [["name", ".a-name"], ["e1", ".a-e1"], ["e2", ".a-e2"], ["e3", ".a-e3"], ["act", ".a-act"], ["coef", ".a-coef"]].forEach(([k, sel]) => {
+        const input = row.querySelector(sel);
+        input.value = r[k] || "";
+        input.addEventListener("input", () => {
+          r[k] = input.value;
+          if (k === "coef") { r.guess = false; row.classList.remove("guess"); }
+          calcAvg();
+        });
+      });
+      row.querySelector(".a-del").addEventListener("click", () => { avgRows.splice(i, 1); avgOpen = -1; drawAvg(); });
+      box.appendChild(row);
+    });
+    openRow(avgOpen);
+    calcAvg();
+  }
+  // one subject open at a time
+  function openRow(i, focus) {
+    avgOpen = i;
+    Array.from($("avgRows").children).forEach((row, k) => {
+      const open = k === i;
+      row.classList.toggle("open", open);
+      row.querySelector(".a-body").hidden = !open;
+      row.querySelector(".a-line").setAttribute("aria-expanded", String(open));
+      if (open && focus) { row.querySelector(".a-e1").focus({ preventScroll: true }); row.scrollIntoView({ block: "center" }); }
+    });
+  }
+  function calcAvg() {
+    $("avgNote").textContent = avgRows.some((r) => r.guess)
+      ? "المعامل اللي بالأصفر ما متأكدينش منو: سول الأستاذ."
+      : "المعاملات محطوطة بوحدها على حساب المستوى ديالك.";
+    const all = avgStore();
+    all[avgKey()] = avgRows;
+    store.set("najah-avg3", JSON.stringify(all));
+    const max = avgMax(), done = [];
+    let sum = 0, coefs = 0, bad = false;
+    Array.from($("avgRows").children).forEach((row, i) => {
+      // subject mark = mean of the exams, then the activities take their share
+      const r = avgRows[i];
+      const exams = [r.e1, r.e2, r.e3].map((v) => markOf(v || "")).filter((n) => n !== null);
+      const act = markOf(r.act || "");
+      const exam = exams.length ? exams.reduce((a, b) => a + b, 0) / exams.length : null;
+      const share = actShare();
+      const mark = exam === null ? act : act === null ? exam : exam * (1 - share) + act * share;
+      row.querySelector(".a-sub").textContent = mark === null ? "" : Number.isNaN(mark) ? "⚠️" : fmt(mark);
+      row.querySelector(".a-title").textContent = r.name.trim() || "مادة جديدة";
+      row.querySelector(".a-badge").textContent = (r.guess ? "معامل؟ " : "معامل ") + r.coef;
+      const coef = Number(String(avgRows[i].coef).replace(",", "."));
+      const wrong = Number.isNaN(mark) || (mark !== null && !(coef > 0));
+      row.classList.toggle("bad", wrong);
+      if (wrong) bad = true;
+      else if (mark !== null) { sum += mark * coef; coefs += coef; done.push({ name: avgRows[i].name.trim(), mark, coef }); }
+    });
+    const avg = coefs ? sum / coefs : null;
+    $("avgValue").textContent = avg === null ? "—" : fmt(avg) + " / " + max;
+    const r = avg === null ? 0 : avg / max;
+    $("avgMsg").textContent = bad ? `كاين شي خانة بالأحمر: النقطة من 0 حتى ${max}، والمعامل كبر من 0.`
+      : avg === null ? "دخل النقط باش يبان المعدل."
+      : r >= .8 ? "ممتاز! حافظ على هاد المستوى 🌟"
+      : r >= .7 ? "مزيان بزاف، قربتي للممتاز 👏"
+      : r >= .5 ? "نتيجة مقبولة، وبمراجعة منظمة تقدر تطلعها 💪"
+      : "باقي الوقت. بدا بمادة وحدة وخطوة صغيرة، وغادي تبان النتيجة 🌱";
+    // the subject where extra points move the average the most
+    const gain = (d) => Math.min(2 * max / 20, max - d.mark) * d.coef / coefs;
+    const best = done.filter((d) => d.name && d.mark < max).sort((a, b) => gain(b) - gain(a) || a.mark - b.mark)[0];
+    $("avgTip").hidden = !best || done.length < 2;
+    if (best) {
+      avgWeak = best.name;
+      $("avgTipText").textContent = `إلا زدتي ${fmt(Math.min(2 * max / 20, max - best.mark))} فـ "${best.name}"، المعدل ديالك يطلع بـ ${fmt(gain(best))}.`;
+    }
+  }
+  $("avgLevel").addEventListener("change", () => {
+    $("level").selectedIndex = $("avgLevel").selectedIndex;
+    $("level").dispatchEvent(new Event("change"));
+    openAvg();
+  });
+  $("avgTrack").addEventListener("change", () => {
+    $("track").value = $("avgTrack").value;
+    $("track").dispatchEvent(new Event("change"));
+    openAvg();
+  });
+  $("avgAct").addEventListener("input", () => { store.set("najah-act", $("avgAct").value); calcAvg(); });
+  $("avgAdd").addEventListener("click", () => { avgRows.push({ name: "", e1: "", e2: "", e3: "", act: "", coef: "1" }); avgOpen = avgRows.length - 1; drawAvg(); $("avgRows").lastElementChild.querySelector(".a-name").focus(); });
+  $("avgClear").addEventListener("click", () => { avgRows.forEach((r) => { r.e1 = r.e2 = r.e3 = r.act = ""; }); drawAvg(); });
+  $("avgBack").addEventListener("click", () => go($("uName").value.trim() ? "subject" : "name"));
+  $("avgStudy").addEventListener("click", () => {
+    if ($("subject").value !== avgWeak) $("lesson").value = "";
+    $("subject").value = avgWeak;
+    $("subject").dispatchEvent(new Event("input"));
+    saveFields();
+    go("lesson");
+  });
+
   /* ---------- Study History Storage ---------- */
   function getHistory() {
     try {
@@ -1167,6 +1597,54 @@
     } catch (e) {
       return [];
     }
+  }
+
+  /* ---------- Daily goal: three small steps, no penalty for missing a day ---------- */
+  function readGoal() {
+    let g = null;
+    try { g = JSON.parse(store.get("najah-goal") || "null"); } catch (e) {}
+    return g && g.day === dayKey(new Date()) ? g : { day: dayKey(new Date()), done: [] };
+  }
+  function renderGoal() {
+    const done = readGoal().done, st = readStreak();
+    const alive = st.last === dayKey(new Date()) || st.last === yesterdayKey();
+    document.querySelectorAll(".goal-steps li").forEach((li, i) => {
+      const ok = done.includes(li.dataset.step);
+      li.classList.toggle("done", ok);
+      li.querySelector("i").textContent = ok ? "✓" : String(i + 1);
+    });
+    $("goalMsg").textContent = [
+      "بدا بخطوة وحدة صغيرة، الباقي غادي يجي.",
+      "بداية زوينة! باقي ليك جوج خطوات.",
+      "قربتي! باقي غير خطوة وحدة.",
+      "تبارك الله عليك! كملتي هدف اليوم. خود راحة، راك تستاهلها."
+    ][done.length];
+    $("goalStreak").textContent = alive && st.count ? "🔥 " + dayWord(st.count) : "";
+    $("goal").classList.toggle("full", done.length === 3);
+  }
+  function markStep(step) {
+    const g = readGoal();
+    if (g.done.includes(step)) return;
+    g.done.push(step);
+    store.set("najah-goal", JSON.stringify(g));
+    touchStreak();
+    renderGoal();
+    if (g.done.length === 3) { showToast("🏆 كملتي هدف اليوم!"); celebrate(); }
+    else showToast("✅ خطوة " + g.done.length + " من 3. كمل!");
+  }
+  function celebrate() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = document.createElement("div");
+    box.className = "confetti";
+    box.setAttribute("aria-hidden", "true");
+    const colors = ["#FFD257", "#0B7A66", "#F0764B", "#6C63D9", "#E5598F"];
+    for (let i = 0; i < 60; i++) {
+      const bit = document.createElement("i");
+      bit.style.cssText = `left:${Math.random() * 100}%;background:${colors[i % colors.length]};animation-delay:${Math.random() * .5}s;animation-duration:${1.6 + Math.random()}s`;
+      box.appendChild(bit);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 3200);
   }
 
   function saveHistoryItem(item) {
@@ -1181,6 +1659,7 @@
       store.set("najah-history", JSON.stringify(list.slice(0, 40)));
       renderHistory();
       touchStreak();
+      if (item.kind === "summary" || item.kind === "diagram") markStep("learn");
       return id;
     } catch (e) {}
   }
@@ -1208,6 +1687,9 @@
     if (item.kind === "summary") {
       showTab("summary");
       renderOutputWithToolbar($("sumWrap"), item.content, item.lesson || "ملخص الدرس");
+    } else if (item.kind === "diagram" && item.diagram) {
+      showTab("map");
+      renderDiagram(item.diagram);
     } else if (item.kind === "exercises" && Array.isArray(item.exercises)) {
       showTab("ex");
       renderExercises(item.exercises, item.context || ctx(), item.id, item.progress);
@@ -1441,7 +1923,7 @@
     if (files.length) opts.images = files;
     try {
       if (responseSchema) {
-        input += "\nرد فقط بمصفوفة JSON، كل عنصر فيها: " + (shape || '{"question": "...", "hint": "...", "solution": "..."}');
+        input += (shape && shape[0] === "{" ? "\nرد فقط بكائن JSON بهاد الشكل: " : "\nرد فقط بمصفوفة JSON، كل عنصر فيها: ") + (shape || '{"question": "...", "hint": "...", "solution": "..."}');
         return await sample.json(input, opts);
       }
       const r = await sample(input, opts);
@@ -1482,7 +1964,7 @@
   // اختياري: مفتاح Google Maps Embed API (حدو فالنطاق ديال موقعك)
   const MAPS_EMBED_KEY = "";
   const STEPS = ["name", "level", "school", "subject", "lesson"];
-  const TOOLS = ["summary", "ex", "photo", "quiz"];
+  const TOOLS = ["summary", "ex", "photo", "quiz", "map"];
   let current = "";
 
   function recapText() {
@@ -1490,7 +1972,7 @@
     return [c.subject, c.lesson, c.level].filter(Boolean).join(" • ");
   }
   function showView(name) {
-    if (!STEPS.includes(name) && name !== "menu" && !TOOLS.includes(name)) name = "name";
+    if (!STEPS.includes(name) && name !== "menu" && name !== "avg" && !TOOLS.includes(name)) name = "name";
     current = name;
     const n = STEPS.indexOf(name), tool = TOOLS.includes(name);
     document.querySelectorAll("[data-view]").forEach((v) => { v.hidden = v.dataset.view !== name; });
@@ -1502,11 +1984,18 @@
     }
     $("toolHead").hidden = !tool;
     $("toolMain").hidden = !(tool && name !== "quiz");
-    ["summary", "ex", "photo"].forEach((t) => { $("p-" + t).hidden = t !== name; });
+    ["summary", "ex", "photo", "map"].forEach((t) => { $("p-" + t).hidden = t !== name; });
     $("infoBox").hidden = !(name === "quiz" || name === "summary");
     $("qzCard").hidden = name !== "quiz";
     const who = (store.get("najah-name") || "").trim();
     const heading = document.querySelector('[data-view="menu"] h2');
+    if (name === "menu") renderGoal();
+    if (name === "avg") openAvg();
+    const help = $("helpBtn"); if (help) help.hidden = name === "avg";
+    const resume = name === "subject" && !!$("lesson").value.trim();
+    $("starter").hidden = !(name === "name" || name === "subject");
+    $("resumeBtn").hidden = !resume;
+    $("resumeText").textContent = resume ? [$("subject").value.trim(), $("lesson").value.trim()].filter(Boolean).join(" • ") : "";
     heading.textContent = who ? `${who}، شنو بغيتي دير دابا؟` : "شنو بغيتي دير دابا؟";
     document.querySelector('[data-view="level"] h2').textContent = who ? `مرحبا ${who}! فاش من مستوى كتقرا؟` : "فاش من مستوى كتقرا؟";
     document.querySelectorAll(".recap").forEach((el) => { el.textContent = recapText(); });
@@ -1544,6 +2033,7 @@
     if (name === "name") {
       if (!$("uName").value.trim()) { $("err-name").textContent = "كتب سميتك باش نكملو."; return; }
       store.set("najah-name", $("uName").value.trim());
+      if (!store.get("najah-level")) store.set("najah-level", $("level").options[$("level").selectedIndex].text);
     }
     if (name === "school") {
       if (skipped) { $("school").value = ""; $("city").value = ""; $("mapBox").hidden = true; }
@@ -1555,6 +2045,7 @@
       if (skipped) $("lesson").value = "";
       else if (!$("lesson").value.trim()) { $("err-lesson").textContent = "كتب سمية الدرس، ولا ضغط على \"دوز هاد السؤال\"."; return; }
     }
+    if (name === "level") store.set("najah-level", $("level").options[$("level").selectedIndex].text);
     saveFields();
     go(STEPS[STEPS.indexOf(name) + 1] || "menu");
   }
@@ -1566,7 +2057,7 @@
     else if (b.classList.contains("back")) go(STEPS[STEPS.indexOf(current) - 1] || "name");
     else if (b.dataset.go) {
       // summary and exercises need a lesson name
-      if ((b.dataset.go === "summary" || b.dataset.go === "ex") && !$("lesson").value.trim()) {
+      if (["summary", "ex", "map"].includes(b.dataset.go) && !$("lesson").value.trim()) {
         go("lesson");
         $("err-lesson").textContent = "هادي خاصها سمية الدرس.";
       } else go(b.dataset.go);
@@ -1589,7 +2080,6 @@
     short: "اكتب ملخصا قصيرا للمراجعة السريعة: الأفكار الأساسية والقوانين وعبارات التعريف فقط، فنقط قصيرة، وجملة وحدة فالأخير تقول وش خاص نتذكر أكثر.",
     full: "اكتب شرحا مفصلا للدرس: مقدمة بسيطة، التعاريف والقوانين، ثم مثالين محلولين خطوة بخطوة.",
     exam: "اكتب الأساسيات اللي كتجي عادة فالامتحان ديال هاد الدرس: شنو خاصك تحفظ، أنواع الأسئلة المعتادة، وكيفاش تجاوب عليها، مع نصائح قصيرة.",
-    mindmap: "اكتب خريطة ذهنية بالنص: عنوان ## للفكرة المركزية، ثم لكل فرع رئيسي عنوان ## ونقط - قصيرة تحتو، بدون تداخل فالنقط.",
     qa: "اكتب 10 أسئلة وأجوبة سريعة بحال بطاقات المراجعة. كل سؤال فسطر بشكل **س:** والجواب فالسطر اللي بعدو بشكل **ج:** وبجملة قصيرة."
   };
   const SUM_EXTRAS = {
@@ -1645,6 +2135,77 @@
   $("sumStop").addEventListener("click", () => {
     if (controllers.summary) controllers.summary.abort();
   });
+
+  /* ---------- Lesson diagram ---------- */
+  const DIAGRAM_SHAPE = '{"title": "...", "branches": [{"title": "...", "points": ["...", "..."]}]}';
+  const DIAGRAM_SCHEMA = {
+    type: "OBJECT",
+    properties: {
+      title: { type: "STRING" },
+      branches: {
+        type: "ARRAY",
+        items: {
+          type: "OBJECT",
+          properties: { title: { type: "STRING" }, points: { type: "ARRAY", items: { type: "STRING" } } },
+          required: ["title", "points"]
+        }
+      }
+    },
+    required: ["title", "branches"]
+  };
+
+  function renderDiagram(d) {
+    const wrap = $("mapWrap");
+    wrap.innerHTML = `
+      <div class="out-toolbar">
+        <span class="out-toolbar-title">🗺️ خطاطة الدرس</span>
+        <div class="out-toolbar-btns"><button type="button" class="btn small ghost print-btn">🖨️ طباعة / PDF</button></div>
+      </div>
+      <div class="dg">
+        <div class="dg-root" dir="auto">${esc(d.title)}</div>
+        <ul class="dg-branches">${d.branches.map((b, i) => `
+          <li class="dg-branch c${i % 4}">
+            <div class="dg-head" dir="auto">${esc(b.title)}</div>
+            <ul class="dg-points">${(b.points || []).map((p) => `<li dir="auto">${esc(p)}</li>`).join("")}</ul>
+          </li>`).join("")}
+        </ul>
+      </div>`;
+    wrap.querySelector(".print-btn").addEventListener("click", () => window.print());
+  }
+
+  $("mapDrawGo").addEventListener("click", async () => {
+    const c = ctx();
+    if (!needLesson(c, $("mapHint"))) return;
+    $("mapHint").textContent = "";
+    const ac = newController("map");
+    $("mapDrawGo").disabled = true;
+    $("mapDrawStop").hidden = false;
+    $("mapWrap").innerHTML = `<div class="out"><p class="thinking"><span class="spinner"></span> كنرسم ليك الخطاطة ديال "${esc(c.lesson)}"...</p></div>`;
+    try {
+      const d = await callAI({
+        prompt: buildSubjectContext(c) + "\nصاوب خطاطة ديال هاد الدرس: title هو سمية الدرس، ومن 3 حتى 6 ديال الفروع (branches) بالترتيب ديال الدرس (تعريف، قواعد، أنواع، أمثلة... حسب الدرس)، وكل فرع فيه من 2 حتى 4 نقط. كل نقطة قصيرة بزاف (أقل من 12 كلمة) بلا تنسيق Markdown.",
+        systemInstruction: buildSystemInstruction(c),
+        responseSchema: DIAGRAM_SCHEMA,
+        shape: DIAGRAM_SHAPE,
+        signal: ac.signal
+      });
+      // Claude may wrap the object in an array
+      const diagram = Array.isArray(d) ? d[0] : d;
+      if (!diagram || !Array.isArray(diagram.branches) || !diagram.branches.length) throw new Error("EMPTY_RESPONSE");
+      renderDiagram(diagram);
+      saveHistoryItem({ kind: "diagram", typeLabel: "خطاطة الدرس", level: c.level, subject: c.subject, lesson: c.lesson, diagram, context: c });
+    } catch (err) {
+      $("mapWrap").innerHTML = err.name === "AbortError" ? "" : `<p class="msg">${esc(friendlyDarijaError(err))}</p>`;
+    } finally {
+      // an older request must not reset the buttons of a newer one
+      if (controllers.map === ac) {
+        $("mapDrawGo").disabled = false;
+        $("mapDrawStop").hidden = true;
+        controllers.map = null;
+      }
+    }
+  });
+  $("mapDrawStop").addEventListener("click", () => { if (controllers.map) controllers.map.abort(); });
 
   /* ---------- Feature 2: Interactive Exercises & Grading ---------- */
   const DIFF_MAP = {
@@ -1780,6 +2341,7 @@
           });
           fb.innerHTML = md(reply);
           gradedSet.add(i);
+          markStep("practice");
           prog.f[i] = fb.innerHTML; prog.a[i] = ta.value; persist();
           badge.textContent = "تم التصحيح ✓";
           badge.classList.add("done");
@@ -2109,7 +2671,11 @@
       box.querySelector(".hint").hidden = false;
     });
     $("qzCheck").hidden = true;
-    $("qzMsg").textContent = `النقطة ديالك: ${score} / ${quiz.length} (${Math.round((score / quiz.length) * 200) / 10} / 20)`;
+    $("qzMsg").textContent = `النقطة ديالك: ${score} / ${quiz.length} (${Math.round((score / quiz.length) * 200) / 10} / 20). ` + (
+      score === quiz.length ? "كلشي صحيح، برافو عليك! 🌟"
+        : score >= quiz.length / 2 ? "مزيان! شوف الأجوبة اللي فاتوك وغادي تزيد تطلع 💪"
+        : "عادي، الغلط هو فين كنتعلمو. قرا الشرح ديال كل سؤال وعاود جرب 🌱");
+    markStep("test");
   });
   /* ---------- YouTube explanation search ---------- */
   // مفتاح YouTube Data API (حدو فالنطاق ديال موقعك). بلا مفتاح كيتفتح البحث العادي.
@@ -2146,8 +2712,9 @@
   /* ---------- Voice input for the lesson name ---------- */
   (function initMic() {
     const btn = $("micBtn"), pick = $("micLang"), msg = $("micMsg");
-    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let dictation = null, recognition = null, listening = false, heard = "";
+    const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    const MAX_MS = 10000;
+    let dictation = null, recorder = null, timer = null, listening = false, working = false, heard = "";
 
     // the speech language follows the subject; the student can still change it
     const guess = () => {
@@ -2160,20 +2727,100 @@
     guess();
 
     const idle = () => {
-      listening = false;
+      listening = false; working = false;
+      btn.disabled = false;
       btn.textContent = "🎤 قول سمية الدرس";
       btn.setAttribute("aria-pressed", "false");
     };
     const busy = () => {
       listening = true;
-      btn.textContent = "⏹️ وقف التسجيل";
+      btn.textContent = "⏹️ ساليت";
       btn.setAttribute("aria-pressed", "true");
-      msg.textContent = "كنسمع ليك... قول سمية الدرس.";
+      msg.textContent = "كنسمع ليك... قول سمية الدرس ومن بعد ضغط \"ساليت\".";
     };
-    const write = (text) => { $("lesson").value = text.trim().replace(/[.。؟?!،,]+$/, ""); };
+    const write = (text) => { $("lesson").value = text.trim().replace(/^["«]+|["».。؟?!،,]+$/g, ""); saveFields(); };
     const denied = "ما عطيتيش الإذن للميكرو. فعلو من إعدادات المتصفح، ولا كتب السمية بيدك.";
     const failed = "ما سمعتكش مزيان. عاود جرب ولا كتب السمية.";
     const show = () => { btn.hidden = false; pick.hidden = false; };
+
+    // 16 kHz mono WAV: a format the AI accepts, whatever the browser recorded
+    async function toWav(blob) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ac = new AC();
+      let audio;
+      try { audio = await ac.decodeAudioData(await blob.arrayBuffer()); } finally { ac.close(); }
+      const rate = 16000, len = Math.min(Math.ceil(audio.duration * rate), rate * 12);
+      const off = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, len, rate);
+      const src = off.createBufferSource();
+      src.buffer = audio; src.connect(off.destination); src.start();
+      const pcm = (await off.startRendering()).getChannelData(0);
+      const view = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+      const str = (o, t) => { for (let i = 0; i < t.length; i++) view.setUint8(o + i, t.charCodeAt(i)); };
+      str(0, "RIFF"); view.setUint32(4, 36 + pcm.length * 2, true); str(8, "WAVEfmt ");
+      view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+      view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true);
+      view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+      str(36, "data"); view.setUint32(40, pcm.length * 2, true);
+      pcm.forEach((v, i) => view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 32767, true));
+      const bytes = new Uint8Array(view.buffer);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i += 32768) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+      return btoa(bin);
+    }
+
+    async function transcribe(blob) {
+      working = true;
+      btn.disabled = true;
+      btn.textContent = "⏳ كنكتب...";
+      msg.textContent = "تسنى شوية، كنكتب السمية.";
+      try {
+        const data = await toWav(blob);
+        const language = { ar: "العربية أو الدارجة المغربية", fr: "الفرنسية", en: "الإنجليزية" }[pick.value];
+        const text = await callGemini({
+          parts: [
+            { text: "المادة: " + $("subject").value + ". التلميذ قال سمية درس بـ" + language + ". كتب غير السمية ديال الدرس كما قالها، بلا شرح وبلا علامات. إلا ما كاين حتى كلام واضح كتب: NONE" },
+            { inlineData: { mimeType: "audio/wav", data } }
+          ],
+          systemInstruction: "أنت كتحول الصوت لنص. ما تجاوبش على الكلام، غير كتبو."
+        });
+        if (/^\W*NONE\W*$/i.test(text)) msg.textContent = failed;
+        else { write(text); msg.textContent = "تأكد من السمية قبل ما تبدا."; }
+      } catch (e) {
+        msg.textContent = friendlyDarijaError(e);
+      }
+      idle();
+    }
+
+    async function record() {
+      msg.textContent = "";
+      btn.disabled = true;
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (e) {
+        idle();
+        msg.textContent = e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? denied : "ما لقيناش الميكرو فهاد الجهاز. كتب السمية بيدك.";
+        return;
+      }
+      btn.disabled = false;
+      const chunks = [];
+      const release = () => { clearTimeout(timer); stream.getTracks().forEach((t) => t.stop()); };
+      try {
+        recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+        recorder.onstop = () => {
+          release();
+          if (chunks.length) transcribe(new Blob(chunks, { type: recorder.mimeType }));
+          else { idle(); msg.textContent = failed; }
+        };
+        recorder.start();
+      } catch (e) {
+        release(); idle(); msg.textContent = failed;
+        return;
+      }
+      busy();
+      timer = setTimeout(() => { if (recorder.state === "recording") recorder.stop(); }, MAX_MS);
+    }
 
     claudeReady
       .then(() => (window.claude && window.claude.use ? window.claude.use("dictation") : null))
@@ -2188,15 +2835,17 @@
             msg.textContent = e.reason === "not_granted" ? denied : heard ? "تأكد من السمية قبل ما تبدا." : "";
           });
           show();
-        } else if (Recognition) {
+        } else if (canRecord) {
           show();
         }
       });
 
     btn.addEventListener("click", () => {
+      if (working) return;
+      hideSug();
       if (listening) {
         if (dictation) dictation.stop().catch(() => {});
-        else if (recognition) recognition.stop();
+        else if (recorder && recorder.state === "recording") recorder.stop();
         return;
       }
       heard = "";
@@ -2209,14 +2858,7 @@
         });
         return;
       }
-      recognition = new Recognition();
-      recognition.lang = { ar: "ar-MA", fr: "fr-FR", en: "en-US" }[pick.value];
-      recognition.interimResults = false;
-      let problem = "";
-      recognition.onresult = (e) => { heard = e.results[0][0].transcript; write(heard); };
-      recognition.onerror = (e) => { problem = e.error === "not-allowed" || e.error === "service-not-allowed" ? denied : failed; };
-      recognition.onend = () => { idle(); msg.textContent = problem || (heard ? "تأكد من السمية قبل ما تبدا." : failed); };
-      try { busy(); recognition.start(); } catch (e) { idle(); msg.textContent = failed; }
+      record();
     });
   })();
   /* ---------- Lesson suggestions (by level, track, subject, language and what the student types) ---------- */
@@ -2280,8 +2922,9 @@
   /* ---------- Help chatbot (how to use the site) ---------- */
   const HELP_SYSTEM = `أنت "مساعد إيزي نجاح": كتعاون التلاميذ المغاربة يستعملو الموقع ملي كيوقفو فشي حاجة. جاوب بالدارجة المغربية البسيطة، بجمل قصيرة وخطوات مرقمة، وقول فين خاص يضغط. ما تخترعش ميزات ماكايناش.
 الموقع فيه:
+- "🧮 حسب المعدل ديال الدورة" فأول صفحة وفـ "أدواتي": كتدخل نقط 3 فروض والأنشطة المندمجة (المعاملات محطوطين) وكيعطيك المعدل وأشمن مادة تراجع.
 - فالأول أسئلة، كل وحدة فصفحة: السمية، المستوى (والشعبة ولغة الشرح)، المدرسة (اختيارية، مع خريطة)، المادة، الدرس (مع اقتراحات وزر 🎤 وخانة اختيارية للنص). كاين زر "التالي" و"رجوع".
-- من بعد صفحة الاختيارات: "ملخص الدرس"، "تمارين وتصحيح" (كتكتب جوابك وتضغط "صحح ليا الجواب"، وكاين زر "تمرين مشابه")، "صور التمرين" (حتى 5 صور: الحل كامل، تلميح، ولا تصحيح جوابي)، و"جرب راسك" (كويز أو امتحان). رابط YouTube كاين تحت الملخص والكويز.
+- من بعد صفحة الاختيارات: "ملخص الدرس"، "خطاطة الدرس" (رسم منظم للدرس، وتقدر تطبعو)، "تمارين وتصحيح" (كتكتب جوابك وتضغط "صحح ليا الجواب"، وكاين زر "تمرين مشابه")، "صور التمرين" (حتى 5 صور: الحل كامل، تلميح، ولا تصحيح جوابي)، و"جرب راسك" (كويز أو امتحان). رابط YouTube كاين تحت الملخص والكويز.
 - زر "⚙️ أدواتي" الفوق: مؤقت المراجعة (50 دقيقة تركيز و5 راحة)، 📚 السجل، المظهر الليلي، تاريخ الامتحان، ومشاركة الموقع.
 - كلشي كيتحفظ فنفس التيليفون والمتصفح فقط (الدروس، الأجوبة، التصحيح). إلا بدلتي الجهاز ولا مسحتي بيانات المتصفح، كيمشيو.
 - إلا ظهر "بزاف ديال الطلبات" خاصو يتسنى شوية ويعاود. إلا الموقع ما خدامش بالمرة، قولو يعاود تحميل الصفحة ويرجع من بعد.
@@ -2406,6 +3049,12 @@
 
   /* ---------- Come back where you stopped ---------- */
   try {
+    const saved = store.get("najah-level");
+    const at = Array.from($("level").options).findIndex((o) => o.text === saved);
+    if (at >= 0) { $("level").selectedIndex = at; renderSubjects(); }
+    $("level").addEventListener("change", () => store.set("najah-level", $("level").options[$("level").selectedIndex].text));
+    const lang = store.get("najah-lang"); if (lang) $("lang").value = lang;
+    $("lang").addEventListener("change", () => store.set("najah-lang", $("lang").value));
     const tv = store.get("najah-track");
     if (tv && Array.from($("track").options).some((o) => o.value === tv)) { $("track").value = tv; renderSubjects(); }
     const sv = store.get("najah-subject"); if (sv) $("subject").value = sv;
